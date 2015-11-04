@@ -28,3 +28,12 @@ Those relations are defining the structure, method and components of the  ``DVEv
 #### DVAlgBase: the generic algorithm class
 The ``DVAlgBase`` class describes any generic algorithm which could be attached to the ``DVEventLoop`` and performs some processes and/or operations using the available data each event. 
 
+#### DVCutsBase: the analysis cuts
+
+#### DVCutsComposite: an aggregation of cuts which is also and "algorithm"
+
+#### PyParser: the parser for configuration
+
+### Class overview
+![Class overview](https://cloud.githubusercontent.com/assets/1272673/10939749/96c5c1f2-830c-11e5-9d0a-d6dacf9039d9.png)
+
