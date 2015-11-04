@@ -12,4 +12,7 @@ If you want to develop your own algorithm, take a look at the existing "algs"
 and see if you can just add some histograms to one of them, or, 
 write a new module inheriting from `DVAlgBase`, afterwards in order to be known
 by the framework you should extend the `DVAlgBuilder` class with the new algorithm
-(a new else-if case)
+(a new else-if case).
+
+### OVerview
+The ``DVEventLoop`` class acts is coupled with the ``RootCore``
