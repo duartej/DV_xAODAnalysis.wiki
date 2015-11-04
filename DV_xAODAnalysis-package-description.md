@@ -14,5 +14,7 @@ write a new module inheriting from `DVAlgBase`, afterwards in order to be known
 by the framework you should extend the `DVAlgBuilder` class with the new algorithm
 (a new else-if case).
 
-### OVerview
-The ``DVEventLoop`` class acts is coupled with the ``RootCore``
+### Overview
+The ``DVEventLoop`` class links this framework with the ``RootCore`` package, by inheriting 
+from the ``EL::Algorithm``. This class is the entry point to access to the data, via ``xAOD::TEvent`` class
+and to perform the event-by-event loop, using the ``DVEventLoop::execute`` method.
