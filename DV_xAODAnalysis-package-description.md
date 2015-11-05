@@ -19,9 +19,9 @@ by the framework you should extend the `DVAlgBuilder` class with the new algorit
 The ``DVEventLoop`` class links this framework with the ``RootCore`` package, by inheriting 
 from the ``EL::Algorithm``. This class is the entry point to access to the data, via ``xAOD::TEvent`` class
 and to perform the event-by-event loop, using the ``DVEventLoop::execute`` method. Therefore, this class is conceptually the equivalent to an "analysis". Each analysis:
-* **uses** some ``data``
-* **has** a set of ``cuts`` to be applied to the ``data``
-* **has** some ``algorithms`` to manipulate the ``data``
+* **uses** some ``data``  (`xAOD::TEvent`)
+* **has** a set of ``cuts`` to be applied to the ``data`` (inherited from the `DV::CutsBase` class)
+* **has** some ``algorithms`` to manipulate the ``data`` (inherited from the `DV::AlgBase` class)
 * and **produce** some ``results`` (plots, tables, ...)
 Those relations are defining the structure, method and components of the  ``DVEventLoop`` class, as well as the identification of each one of the components  
 
