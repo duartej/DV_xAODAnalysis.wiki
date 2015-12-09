@@ -9,6 +9,7 @@ This package is composed by several sub-packages which can be used independently
  * __DVEventLoopCore__: the core classes and the main executable __runDVAna__ to build the __RootCore__/__EventLoop__ specific framework
 
 ### Quick start: standalone mode
+ Please, see detailed instructions at [Getting started page](https://github.com/duartej/DV_xAODAnalysis/wiki/Getting-Started).
  1. First time setup. Start from a fresh shell on lxplus:
     ```bash
     $ setupATLAS
