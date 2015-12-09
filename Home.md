@@ -37,6 +37,32 @@ This package is composed by several sub-packages which can be used independently
     rc compile
 
     ```
+ 4. Run the code: __runDVAna__ The executable needs a configuration python file populated with some variables, use the -h option of the executable to see the available variables.
+    ```bash 
+    # Go to a working directory (don't work in the repository folder!)
+    $ cd $WORKING_FOLDER
+    $ runDVAna -h
+usage: runDVAna CONFIGFILE [OPTIONS]
+
+Performs an standalone analysis using the DV_xAODAnalysis framework.
+The mandatory CONFIGFILE argument is a standard python file used to
+configure the analysis job. Valid configurables are: 
+ * analyses      : the name of the analysis to be scheduled [list(str)]
+ * filesinput    : the list of the files, being the key  the sample name [dict(str:list(str))]
+ * outputFilename: the name of the output filename [str]
+ * evtMax        : number of events to be processed [int]
+ * skipEvts      : number of events to be skipped before start processing [int]
+
+OPTIONS:
+    -h  show this help and exit 
+```
+Populate the `analyses` list variable with your favorite analyses, give some input files and run the analysis!
+   ```bash
+   $ runDVAna configfile.py
+
+   ```
+  
+   
     
 
     
