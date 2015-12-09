@@ -9,7 +9,37 @@ This package is composed by several sub-packages which can be used independently
  * __DVEventLoopCore__: the core classes and the main executable __runDVAna__ to build the __RootCore__/__EventLoop__ specific framework
 
 ### Quick start: standalone mode
+ 1. First time setup. Start from a fresh shell on lxplus:
+    ```bash
+    $ setupATLAS
+    $ cd $TEST_AREA
+    # download the package
+    $ git clone https://github.com/duartej/DV_xAODAnalysis.git
+    # setup the RootCore package, (you can find last available version on rcsetup -r)
+    $ lsetup 'rcsetup Base,2.3.36'   
+    $ rc find_packages
+    # build
+    $ rc compile
 
+    ```
+ 2. Setup for each new session. From a fresh shell go to the $TEST_AREA directory and
+    ```bash
+    $ setupATLAS 
+    $ lsetup 'rcsetup'
+   
+    ```
+    This will setup the environment using the last used setup in that folder.
+ 3. Every time you change some code, you should compile the (sub-)package you changed, or you can compile all the packages (sometimes needed because of dependencies)
+    ```bash
+    # Compile one sub-package, DV_xAODAnalysis/DVCuts for instance
+    rc compile_pkg DVCuts
+    # Compile all the packages, 
+    rc compile
+
+    ```
+    
+
+    
 ### Quick start: athena-based mode
 
 ## Documentation
