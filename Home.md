@@ -56,7 +56,7 @@ configure the analysis job. Valid configurables are:
 OPTIONS:
     -h  show this help and exit 
 ```
-Populate the `analyses` list variable with your favorite analyses, give some input files and run the analysis!
+Populate the `analyses` list variable with your favorite analyses, give some input files and run it!
    ```bash
    $ runDVAna configfile.py
 
