@@ -1,49 +1,53 @@
-### First time setup
-1.Start from a fresh shell, and do
-```bash
-$ setupATLAS
-```
-or 
-```bash
-$ export ATLAS_LOCAL_ROOT_BASE=/cvmfs/atlas.cern.ch/repo/ATLASLocalRootBase
-$ source ${ATLAS_LOCAL_ROOT_BASE}/user/atlasLocalSetup.sh
-```
-if you don't have the `setupATLAS` alias defined).
+### Standalone mode: RootCore/EventLoop 
+1. First time setup. Start from a fresh shell on lxplus:
+    ```bash
+    $ setupATLAS
+    $ cd $TEST_AREA
+    # download the package
+    $ git clone https://github.com/duartej/DV_xAODAnalysis.git
+    # setup the RootCore package, (you can find last available version on rcsetup -r)
+    $ lsetup 'rcsetup Base,2.3.36'   
+    $ rc find_packages
+    # build
+    $ rc compile
 
-2.Check out the package from SVN 
-```bash
-$ svn co svn+ssh://svn.cern.ch/reps/atlasphys-susy/Physics/SUSY/Analyses/DVAnalysisUtils/DV_xAODAnalysis
-$ DV_xAODAnalysis
-```
+    ```
+2. Setup for each new session. From a fresh shell go to the $TEST_AREA directory and
+    ```bash
+    $ setupATLAS 
+    $ lsetup 'rcsetup'
+   
+    ```
+    This will setup the environment using the last used setup in that folder.
+3. Every time you change some code, you should compile the (sub-)package you changed, or you can compile all the packages (sometimes needed because of dependencies)
+    ```bash
+    # Compile one sub-package, DV_xAODAnalysis/DVCuts for instance
+    rc compile_pkg DVCuts
+    # Compile all the packages, 
+    rc compile
 
-3.Setup RootCore
-```bash
-$ cd DV_xAODAnalysis
-$ rcSetup Base,2.3.28
-$ rc find_packages
-  ```
+    ```
+4. Run the code: __runDVAna__ The executable needs a configuration python file populated with some variables, use the -h option of the executable to see the available variables.
+    ```bash 
+    # Go to a working directory (don't work in the repository folder!)
+    $ cd $WORKING_FOLDER
+    $ runDVAna -h
+usage: runDVAna CONFIGFILE [OPTIONS]
 
-4.Build
-```bash
-$ rc compile
-```
+Performs an standalone analysis using the DV_xAODAnalysis framework.
+The mandatory CONFIGFILE argument is a standard python file used to
+configure the analysis job. Valid configurables are: 
+ * analyses      : the name of the analysis to be scheduled [list(str)]
+ * filesinput    : the list of the files, being the key  the sample name [dict(str:list(str))]
+ * outputFilename: the name of the output filename [str]
+ * evtMax        : number of events to be processed [int]
+ * skipEvts      : number of events to be skipped before start processing [int]
 
-5.Run  
-The job requires a file called `inputfiles.txt` which contains a list of input xAOD files, one per line.
-So make this, e.g. 
-```bash
-$ ls [some_directory] > inputfiles.txt
-$ runDVAna
+OPTIONS:
+    -h  show this help and exit 
 ```
-The output should be a file histograms.root with some histograms in.
+Populate the `analyses` list variable with your favorite analyses, give some input files and run it!
+   ```bash
+   $ runDVAna configfile.py
 
-### Setup for each new session.
-From a fresh shell, cd to the `DV_xAODAnalysis` directory and do
-```bash
-$ rcSetup
-```
-you need to do 
-```bash 
-$ rc compile
-```
-every time you change the code.
+   ```
