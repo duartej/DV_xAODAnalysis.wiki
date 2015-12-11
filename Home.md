@@ -46,6 +46,11 @@ Please, see detailed instructions at [Getting started page](https://github.com/d
     $ cmt config && cmt make -j8
 
     ```
+ 2. Run the code: prepare a `jobOptions.py` and schedule in the top sequence the DV analysis algorithms you want to run and/or associated to the `ToolSvc` the tools/cuts you want to use. Then, use the `athena.py` executable to rund it
+   ```bash
+   $ athena.py jobOptions.py 2>&1 | tee logout.out
+
+   ```   
 
 
 
