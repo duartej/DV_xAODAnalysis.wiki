@@ -51,3 +51,4 @@ Populate the `analyses` list variable with your favorite analyses, give some inp
    $ runDVAna configfile.py
 
    ```
+### Athena mode: AthAnalysisBase
