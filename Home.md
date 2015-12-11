@@ -1,4 +1,5 @@
-# Analysis framework for Run 2 DV analysis
+# <img src="https://cloud.githubusercontent.com/assets/1272673/11740789/9315c210-9ffd-11e5-8cec-cc1ddd66f2e4.png" width="48"> Analysis framework for Run 2 DV analysis 
+
 
 Dual-use framework intended for the multi-track and dilepton displaced-vertices analyses in ATLAS. The framework is able to read xAOD files, in particular samples created after a large-d0 enhanced re-tracking and a posterior vertex reconstruction (using **RPVDispVrt** athena-package). The framework can be used both in an athena-based mode (AthAnalysis) or in standalone (__RootCore__/__EventLoop__).
 
