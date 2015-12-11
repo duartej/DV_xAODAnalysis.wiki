@@ -31,6 +31,23 @@ This package is composed by several sub-packages which can be used independently
 
     
 ### Quick start: athena-based mode
+Please, see detailed instructions at [Getting started page](https://github.com/duartej/DV_xAODAnalysis/wiki/Getting-Started).
+
+1. First time setup. Start from a fresh shell on lxplus:
+    ```bash
+    $ setupATLAS
+    $ cd $TEST_AREA
+    # download the package
+    $ git clone https://github.com/duartej/DV_xAODAnalysis.git
+    # setup the AhtAnalysis package, (you can find last available version on rcsetup -r)
+    $ lsetup 'asetup AthAnalysisBase,2.3.36,here'   
+    # build the subpackages, for each subpackage SUBPKG in Cuts, Tools, Analyses
+    $ cd $SUBPKG/cmt
+    $ cmt config && cmt make -j8
+
+    ```
+
+
 
 ## Documentation
  * [Getting started](wiki/Getting-Started): compilation and set-up
