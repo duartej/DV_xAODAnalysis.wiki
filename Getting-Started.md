@@ -52,3 +52,23 @@ Populate the `analyses` list variable with your favorite analyses, give some inp
 
    ```
 ### Athena mode: AthAnalysisBase
+1. First time setup. Start from a fresh shell on lxplus:
+    ```bash
+    $ setupATLAS
+    $ cd $TEST_AREA
+    # download the package
+    $ git clone https://github.com/duartej/DV_xAODAnalysis.git
+    # setup the AhtAnalysis package, (you can find last available version on rcsetup -r)
+    $ lsetup 'asetup AthAnalysisBase,2.3.36,here'   
+    # build the subpackages, for each subpackage SUBPKG in Cuts, Tools, Analyses
+    $ cd $SUBPKG/cmt
+    $ cmt config && cmt make -j8
+
+    ```
+2. ...
+X. Run the code: prepare a `jobOptions.py` and schedule in the top sequence the DV analysis algorithms you want to run and/or associated to the `ToolSvc` the tools/cuts you want to use. Then, use the `athena.py` executable to rund it
+   ```bash
+   $ athena.py jobOptions.py 2>&1 | tee logout.out
+
+   ```   
+
