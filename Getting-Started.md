@@ -52,7 +52,7 @@ Populate the `analyses` list variable with your favorite analyses, give some inp
 
    ```
 ### Athena mode: AthAnalysisBase
-1. First time setup. Start from a fresh shell on lxplus:
+ 1. First time setup. Start from a fresh shell on lxplus:
     ```bash
     $ setupATLAS
     $ cd $TEST_AREA
@@ -65,8 +65,8 @@ Populate the `analyses` list variable with your favorite analyses, give some inp
     $ cmt config && cmt make -j8
 
     ```
-2. ...
-X. Run the code: prepare a `jobOptions.py` and schedule in the top sequence the DV analysis algorithms you want to run and/or associated to the `ToolSvc` the tools/cuts you want to use. Then, use the `athena.py` executable to rund it
+ 2. ...
+ X. Run the code: prepare a `jobOptions.py` and schedule in the top sequence the DV analysis algorithms you want to run and/or associated to the `ToolSvc` the tools/cuts you want to use. Then, use the `athena.py` executable to rund it
    ```bash
    $ athena.py jobOptions.py 2>&1 | tee logout.out
 
