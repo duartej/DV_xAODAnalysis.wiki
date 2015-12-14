@@ -9,7 +9,7 @@ This package is composed by several sub-packages which can be used independently
  * __Analyses__: algorithms used to perform an analysis. An analysis takes some data, uses some cuts to filter the data, performs some manipulations (sometimes with the help of some tools), and obtain results (histograms, tables, cutflows, ...)
  * __DVEventLoopCore__: the core classes and the main executable __runDVAna__ to build the __RootCore__/__EventLoop__ specific framework
 
-The use of the package within the athena framework implies to make use of the mechanisms of athena to run a job: create a `jobOptions` file which feeds the `athena.py` executable. The analyses to be run should be added in the main sequence (see [Atlas software tutorial](https://twiki.cern.ch/twiki/bin/viewauth/AtlasComputing/WorkBook) to an introduction to athena framework, or [this jobOption example]())
+The use of the package within the athena framework allows to make use of the athena infrastructure, a plethora of tools and utilities plus the mechanisms of athena to run a job using an python script, the `jobOptions`, to configure the job. The analyses to be run should be added in the main sequence (see [Atlas software tutorial](https://twiki.cern.ch/twiki/bin/viewauth/AtlasComputing/WorkBook) to an introduction to athena framework, or [this jobOption example]()), and the tools/cuts of the `DV_xAODAnalysis` package should be instantiated and configured in the `jobOptions`, as an usual athena tool.
 
 
 ### Quick start: standalone mode
