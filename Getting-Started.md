@@ -55,10 +55,11 @@ Populate the `analyses` list variable with your favorite analyses, give some inp
    $ runDVAna configfile.py
 
    ```
+
 ### Athena mode: AthAnalysisBase
 The use of the package within the athena framework allows to make use of the athena infrastructure, a plethora of tools and utilities plus the mechanisms of athena to run a job using an python script, the `jobOptions`, to configure the job. The analyses to be run should be added in the main sequence (see [Atlas software tutorial](https://twiki.cern.ch/twiki/bin/view/AtlasComputing/SoftwareTutorialxAODAnalysisInAthena) to an introduction to athena framework, or [this jobOption example]()), and the tools/cuts of the `DV_xAODAnalysis` package should be instantiated and configured in the `jobOptions`, as an usual athena tool.
 
- 1. First time setup. Start from a fresh shell on lxplus:
+1. First time setup. Start from a fresh shell on lxplus:
     ```bash
     $ setupATLAS
     $ cd $TEST_AREA
@@ -71,7 +72,14 @@ The use of the package within the athena framework allows to make use of the ath
     $ cmt config && cmt make -j8
 
     ```
- 2. ...
+2. Setup for each new session. From a fresh shell go to the $TEST_AREA directory and
+    ```bash
+    $ setupATLAS 
+    $ lsetup 'rcsetup'
+   
+    ```
+    This will setup the environment using the last used setup in that folder.
+
  X. Run the code: prepare a `jobOptions.py` and schedule in the top sequence the DV analysis algorithms you want to run and/or associated to the `ToolSvc` the tools/cuts you want to use. Then, use the `athena.py` executable to rund it
    ```bash
    $ athena.py jobOptions.py 2>&1 | tee logout.out
