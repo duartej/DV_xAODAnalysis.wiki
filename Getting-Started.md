@@ -86,11 +86,29 @@ The use of the package within the athena framework allows to make use of the ath
     make -j8 
     ```
 
-4. Prepare a `jobOptions.py` and schedule in the top sequence the DV analysis algorithms you want to run and/or associated to the `ToolSvc` the tools/cuts you want to use. 
+4. Prepare a `jobOptions.py` and schedule in the top sequence the DV analysis algorithms you want to run and/or associated to the `ToolSvc` the tools/cuts you want to use. As exemple, we are going to perform the __TrkBasicPlots__ analysis which uses the cut __DVCuts__
    ```python
-   
+    # read athena pool xAOD files
+    import AthenaPoolCnvSvc.ReadAthenaPool
+    # the input files
+    import glob   
+    svcMgr.EventSelector.InputCollections="thexAODInputFile.root"
 
+    # handler for the main sequence
+    algseq = CfgMgr.AthSequencer("AthAlgSeq")
+
+    # including the tools /cuts needed by the algorithm, and configuring them
+    ToolSvc += CfgMgr.DV__EventCuts("EventCuts",useGRL=False,checkTriggers=False)
+
+    # Including our algorithms
+    from DVAnalyses.DVAnalysesConf import DV__TrkBasicPlots
+    algseq += DV__TrkBasicPlots("TrkBasicPlots")
+
+    # histogram output service
+    svcMgr += CfgMgr.THistSvc()
+    svcMgr.THistSvc.Output += ["TrkBasicPlots DATAFILE='trkbasichistos.root' OPT='RECREATE'"]
    ```
+
 5. Run it! Use the previous `jobOptions` to feed the `athena.py` executable
    ```bash
    $ athena.py jobOptions.py 2>&1 | tee logout.out
