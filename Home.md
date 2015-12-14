@@ -1,7 +1,8 @@
 # <img src="https://cloud.githubusercontent.com/assets/1272673/11740789/9315c210-9ffd-11e5-8cec-cc1ddd66f2e4.png" width="64">  DV_xADOAnalysis: Analysis framework for Run 2 DV analysis  
 
-
 Dual-use framework intended for the multi-track and dilepton displaced-vertices analyses in ATLAS. The framework is able to read xAOD files, in particular samples created after a large-d0 enhanced re-tracking and a posterior vertex reconstruction (using **RPVDispVrt** athena-package). The framework can be used both in an athena-based mode (__AthAnalysisBase__) or in standalone (__RootCore__/__EventLoop__).
+
+The main use-case of this framework is to run one or several `analysis` algorithms, each of them have their own histograms and do their own event loop. The framework provides also a common set of tools, cuts (and utils presumably) to be used in the analyses and which harmonize them. If you want to implement your own analysis, take a look at the existing `analysis` (in __Analyses__ sub-package) and try to modify a similar one to your necessities. An analysis must inherit from the `AlgBase` and you have to include some extra modifications (see 
 
 This package is composed by several sub-packages which can be used independently:
  * __Cuts__: classes used to filter events or some particular objects in the events 
@@ -11,7 +12,7 @@ This package is composed by several sub-packages which can be used independently
 
 The use of the package within the athena framework allows to make use of the athena infrastructure, a plethora of tools and utilities plus the mechanisms of athena to run a job using an python script, the `jobOptions`, to configure the job. The analyses to be run should be added in the main sequence (see [Atlas software tutorial](https://twiki.cern.ch/twiki/bin/view/AtlasComputing/SoftwareTutorialxAODAnalysisInAthena) to an introduction to athena framework, or [this jobOption example]()), and the tools/cuts of the `DV_xAODAnalysis` package should be instantiated and configured in the `jobOptions`, as an usual athena tool.
 
-The `DV_xAODAnalysis` package in standalone mode requires the use of an own infrastructure to run. This infrastructure (framework) is located in the __DVEventLoopCore__ sub-package and includes the executable to run the jobs, __runDVAna__. The framework mimics the athena's mechanism to configure the job using also a python script, although simplest than in the athena-mode case, and also the ability to deal and share the tools and cuts. Therefore, the configuration python script (see [an example here](https://github.com/duartej/DV_xAODAnalysis/blob/master/cfgtest.py)) has to be populated with the algorithms (classes inside the sub-package __Analyses__) to be run, and other fine-tune configurable if needed.
+The `DV_xAODAnalysis` package in standalone mode requires the use of an own infrastructure to run. This infrastructure (framework) is located in the __DVEventLoopCore__ sub-package and includes the executable to run the jobs, __runDVAna__. The framework mimics the athena's mechanism to configure the job using also a python script, although simplest than in the athena-mode case, and also the ability to deal and share the tools and cuts. The configuration python script (see [an example here](https://github.com/duartej/DV_xAODAnalysis/blob/master/cfgtest.py)) has to be populated with the algorithms (classes inside the sub-package __Analyses__) to be run, and other fine-tune configurable if needed, and feed this configuration to the __runDVAna__ executable.
 
 
 ### Quick start: standalone mode
