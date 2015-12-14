@@ -79,6 +79,12 @@ The use of the package within the athena framework allows to make use of the ath
    
     ```
     This will setup the environment using the last used setup in that folder.
+3. Every time you change some code, you should compile the (sub-)package you changed, or you can compile all the packages (sometimes needed because of dependencies)
+    ```bash
+    # Compile one sub-package, DV_xAODAnalysis/DVCuts for instance
+    $cd DVCuts/cmt 
+    make -j8 
+    ```
 
  X. Run the code: prepare a `jobOptions.py` and schedule in the top sequence the DV analysis algorithms you want to run and/or associated to the `ToolSvc` the tools/cuts you want to use. Then, use the `athena.py` executable to rund it
    ```bash
