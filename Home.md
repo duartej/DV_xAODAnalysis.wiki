@@ -12,11 +12,6 @@ This package is composed by several sub-packages which can be used independently
  * __Analyses__: algorithms used to perform an analysis. An analysis takes some data, uses some cuts to filter the data, performs some manipulations (sometimes with the help of some tools), and obtain results (histograms, tables, cutflows, ...)
  * __DVEventLoopCore__: the core classes and the main executable __runDVAna__ to build the __RootCore__/__EventLoop__ specific framework
 
-The use of the package within the athena framework allows to make use of the athena infrastructure, a plethora of tools and utilities plus the mechanisms of athena to run a job using an python script, the `jobOptions`, to configure the job. The analyses to be run should be added in the main sequence (see [Atlas software tutorial](https://twiki.cern.ch/twiki/bin/view/AtlasComputing/SoftwareTutorialxAODAnalysisInAthena) to an introduction to athena framework, or [this jobOption example]()), and the tools/cuts of the `DV_xAODAnalysis` package should be instantiated and configured in the `jobOptions`, as an usual athena tool.
-
-The `DV_xAODAnalysis` package in standalone mode requires the use of an own infrastructure to run. This infrastructure (framework) is located in the __DVEventLoopCore__ sub-package and includes the executable to run the jobs, __runDVAna__. The framework mimics the athena's mechanism to configure the job using also a python script, although simplest than in the athena-mode case, and also the ability to deal and share the tools and cuts. The configuration python script (see [an example here](https://github.com/duartej/DV_xAODAnalysis/blob/master/cfgtest.py)) has to be populated with the algorithms (classes inside the sub-package __Analyses__) to be run, and other fine-tune configurable if needed, and feed this configuration to the __runDVAna__ executable.
-
-
 ### Quick start: standalone mode
  Please, see detailed instructions at [Getting started page](https://github.com/duartej/DV_xAODAnalysis/wiki/Getting-Started).
  1. First time setup. Start from a fresh shell on lxplus:
