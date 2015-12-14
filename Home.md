@@ -1,13 +1,16 @@
 # <img src="https://cloud.githubusercontent.com/assets/1272673/11740789/9315c210-9ffd-11e5-8cec-cc1ddd66f2e4.png" width="64">  DV_xADOAnalysis: Analysis framework for Run 2 DV analysis  
 
 
-Dual-use framework intended for the multi-track and dilepton displaced-vertices analyses in ATLAS. The framework is able to read xAOD files, in particular samples created after a large-d0 enhanced re-tracking and a posterior vertex reconstruction (using **RPVDispVrt** athena-package). The framework can be used both in an athena-based mode (AthAnalysis) or in standalone (__RootCore__/__EventLoop__).
+Dual-use framework intended for the multi-track and dilepton displaced-vertices analyses in ATLAS. The framework is able to read xAOD files, in particular samples created after a large-d0 enhanced re-tracking and a posterior vertex reconstruction (using **RPVDispVrt** athena-package). The framework can be used both in an athena-based mode (__AthAnalysisBase__) or in standalone (__RootCore__/__EventLoop__).
 
 This package is composed by several sub-packages which can be used independently:
  * __Cuts__: classes used to filter events or some particular objects in the events 
  * __Tools__: utilities classes which are used by the algorithms to help them in performing some tasks
  * __Analyses__: algorithms used to perform an analysis. An analysis takes some data, uses some cuts to filter the data, performs some manipulations (sometimes with the help of some tools), and obtain results (histograms, tables, cutflows, ...)
  * __DVEventLoopCore__: the core classes and the main executable __runDVAna__ to build the __RootCore__/__EventLoop__ specific framework
+
+The use of the package within the athena framework implies to make use of the mechanisms of athena to run a job: create a `jobOptions` file which feeds the `athena.py` executable. The analyses to be run should be added in the main sequence (see (Atlas software tutorial)[] to an introduction to athena framework, or (this jobOption example)[])
+
 
 ### Quick start: standalone mode
  Please, see detailed instructions at [Getting started page](https://github.com/duartej/DV_xAODAnalysis/wiki/Getting-Started).
