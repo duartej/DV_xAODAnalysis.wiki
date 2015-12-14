@@ -1,7 +1,7 @@
 The `DV_xAODAnalysis` package can be use both within the athena framework (using the AthAnalysisBase setups) and as standalone (using the RootCore setups and the EventLoop framework). 
 
 ### Standalone mode: RootCore/EventLoop 
-The use of the package within the athena framework allows to make use of the athena infrastructure, a plethora of tools and utilities plus the mechanisms of athena to run a job using an python script, the `jobOptions`, to configure the job. The analyses to be run should be added in the main sequence (see [Atlas software tutorial](https://twiki.cern.ch/twiki/bin/view/AtlasComputing/SoftwareTutorialxAODAnalysisInAthena) to an introduction to athena framework, or [this jobOption example]()), and the tools/cuts of the `DV_xAODAnalysis` package should be instantiated and configured in the `jobOptions`, as an usual athena tool.
+The `DV_xAODAnalysis` package in standalone mode requires the use of an own infrastructure to run. This infrastructure (framework) is located in the __DVEventLoopCore__ sub-package and includes the executable to run the jobs, __runDVAna__. The framework mimics the athena's mechanism to configure the job using also a python script, although simplest than in the athena-mode case, and also the ability to deal and share the tools and cuts. The configuration python script (see [an example here](https://github.com/duartej/DV_xAODAnalysis/blob/master/cfgtest.py)) has to be populated with the algorithms (classes inside the sub-package __Analyses__) to be run, and other fine-tune configurable if needed, and feed this configuration to the __runDVAna__ executable.
 
 1. First time setup. Start from a fresh shell on lxplus:
     ```bash
@@ -56,7 +56,7 @@ Populate the `analyses` list variable with your favorite analyses, give some inp
 
    ```
 ### Athena mode: AthAnalysisBase
-The `DV_xAODAnalysis` package in standalone mode requires the use of an own infrastructure to run. This infrastructure (framework) is located in the __DVEventLoopCore__ sub-package and includes the executable to run the jobs, __runDVAna__. The framework mimics the athena's mechanism to configure the job using also a python script, although simplest than in the athena-mode case, and also the ability to deal and share the tools and cuts. The configuration python script (see [an example here](https://github.com/duartej/DV_xAODAnalysis/blob/master/cfgtest.py)) has to be populated with the algorithms (classes inside the sub-package __Analyses__) to be run, and other fine-tune configurable if needed, and feed this configuration to the __runDVAna__ executable.
+The use of the package within the athena framework allows to make use of the athena infrastructure, a plethora of tools and utilities plus the mechanisms of athena to run a job using an python script, the `jobOptions`, to configure the job. The analyses to be run should be added in the main sequence (see [Atlas software tutorial](https://twiki.cern.ch/twiki/bin/view/AtlasComputing/SoftwareTutorialxAODAnalysisInAthena) to an introduction to athena framework, or [this jobOption example]()), and the tools/cuts of the `DV_xAODAnalysis` package should be instantiated and configured in the `jobOptions`, as an usual athena tool.
 
  1. First time setup. Start from a fresh shell on lxplus:
     ```bash
