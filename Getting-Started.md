@@ -88,11 +88,17 @@ The use of the package within the athena framework allows to make use of the ath
 
 4. Prepare a `jobOptions.py` and schedule in the top sequence the DV analysis algorithms you want to run and/or associated to the `ToolSvc` the tools/cuts you want to use. As exemple, we are going to perform the __TrkBasicPlots__ analysis which uses the cut __DVCuts__
    ```python
+    #!/usr/bin/env python
+    # --------------------------------------------------------------
+    # Example jobOption.py file to feed athena.py using algorithms
+    # and tools/cuts of the DV_xAODAnalysis package
+    # --------------------------------------------------------------
+
     # read athena pool xAOD files
     import AthenaPoolCnvSvc.ReadAthenaPool
     # the input files
     import glob   
-    svcMgr.EventSelector.InputCollections="thexAODInputFile.root"
+    svcMgr.EventSelector.InputCollections=[ "thexAODInputFile.root" ]
 
     # handler for the main sequence
     algseq = CfgMgr.AthSequencer("AthAlgSeq")
@@ -114,5 +120,3 @@ The use of the package within the athena framework allows to make use of the ath
    $ athena.py jobOptions.py 2>&1 | tee logout.out
 
    ```
-
-
