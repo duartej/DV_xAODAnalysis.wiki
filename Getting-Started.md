@@ -1,3 +1,5 @@
+The `DV_xAODAnalysis` package can be use both within the athena framework (using the AthAnalysisBase setups) and as standalone (using the RootCore setups and the EventLoop framework). 
+
 ### Standalone mode: RootCore/EventLoop 
 1. First time setup. Start from a fresh shell on lxplus:
     ```bash
