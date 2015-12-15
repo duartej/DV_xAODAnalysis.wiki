@@ -19,6 +19,13 @@ In this example,
        {
           ...
    ```
+   Note that you must implemented the pure virtual functions declared at the `AlgBase` base class
+    * `void bookHists(PlotsManagerTool * pm)` : instantiation of the histograms
+    * `bool initialize()`: initialization of the tools (and other stuff if you need)
+    * `bool execute(xAOD::TEvent*)`: actual job per event
+    * `bool finalize()`: finalize the tools
+    * `void assignCutsAndTools()`: booking the name of the tools (in a very strict format *ToolType/ToolName*), used directly or indirectly by the analysis
+
 3. If you want to incorporate some histograms, define them as private members of your class
 
    ```c++
@@ -57,10 +64,5 @@ In this example,
    ```
 
 5. Implement the pure virtual functions from AlgBase: 
- * `void bookHists(PlotsManagerTool * pm)` 
- * `bool initialize()`
- * `bool execute(xAOD::TEvent*)`
- * `bool finalize()`
- * `void assignCutsAndTools()`
 
 
