@@ -60,5 +60,5 @@ Please, see detailed instructions at [Getting started page (athena)](https://git
 
 ## Documentation
  * [Getting started](wiki/Getting-Started): compilation and set-up
- * [Hot-to extend the package](wiki/Analysis-Extend): how to extend the package creating new algorithms or dual-use  cuts and tools 
+ * [Hot-to extend the package](wiki/Analysis-Extend): creating new algorithms or dual-use cuts and tools 
  * [Package description](wiki/DV_xAODAnalysis-package-description): Software design
