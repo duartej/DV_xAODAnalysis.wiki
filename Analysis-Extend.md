@@ -11,7 +11,7 @@ Let's exemplify the analysis creation by assuming
  * the tools that the analysis use directly are: __ASuperTool__
  * the tools that the analysis use indirectly , __AToolUsedByACut__ is used by __OtherCutsB__
 
-#### Standalone mode
+#### [Standalone mode](wiki/Analysis-Extend/standalone)
 1. Create the header, under the [Analyses/Analyses](https://github.com/duartej/DV_xAODAnalysis/tree/master/DVAnalyses/DVAnalyses) folder and the implementation file under the [Analyses/Root](https://github.com/duartej/DV_xAODAnalysis/tree/master/DVAnalyses/Root) folder
 
 2. Inherit your analysis from the virtual class `AlgBase`. Optionally, but highly recommended, include it in the namespace `DV`
