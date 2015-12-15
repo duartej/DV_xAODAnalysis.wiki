@@ -15,3 +15,5 @@ Follow the links to get instructions for each mode
 
 ##### [Standalone mode](extend-analysis-standalone)
 ##### [AthAnalysis mode](extend-analysis-athena)
+
+###  Creating a new tool
