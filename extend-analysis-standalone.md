@@ -86,7 +86,7 @@ In this example,
                ...
      ```
    2. Initialize each tool/cut in the constructor member initialization list, using the strict name: *ToolType/ToolName* being 
-      * *ToolType*: the tool/cut interface class name, including the namespace (if any, most probably ``DV`)
+      * *ToolType*: the tool/cut interface class name, including the namespace (if any, most probably `DV`)
       * *ToolName*: the tool/cut class name
       ```c++
       DV::MyAna::MyAna() :
@@ -99,6 +99,21 @@ In this example,
          ...
       ```
    3. Initialize the tools in the `MyAna::initialize` method. You can change there some default properties of the cuts/tools if you want. You have to respect the order of instantiation (if there are dependences between tools, these dependencies must be respected)
+      ```c++
+      bool DV::MyAna::initialize()  
+      {
+          // configure CutsA: get the concrete cuts using the handle, 
+          // you have to include the relevant header then! 
+          auto cutsA = dynamic_cast<DV::CutsA*>(&*m_cutsA);
+          // Set the property you want to change (similarly as in athena)
+          if(cutsA->setProperty("somePropertyToChange",someNewValue).isFailure())
+          { 
+              return false;
+          }
+          return true;
+          // extra things to do...
+      }
+      ```
 
 
 
