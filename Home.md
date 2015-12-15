@@ -1,6 +1,6 @@
 # <img src="https://cloud.githubusercontent.com/assets/1272673/11740789/9315c210-9ffd-11e5-8cec-cc1ddd66f2e4.png" width="64">  DV_xADOAnalysis: Analysis framework for Run 2 DV analysis  
 
-Dual-use framework intended for the multi-track and dilepton displaced-vertices analyses in ATLAS. The framework is able to read xAOD files, in particular samples created after a large-d0 enhanced re-tracking and a posterior vertex reconstruction (using [RPVDispVrt](https://svnweb.cern.ch/trac/atlasoff/browser/Reconstruction/VKalVrt/RPVDispVr) athena-package). The framework can be used both in an athena-based mode (__AthAnalysisBase__) or in standalone (__RootCore__/__EventLoop__).
+Dual-use framework intended for the multi-track and dilepton displaced-vertices analyses in ATLAS. The framework is able to read xAOD files, in particular samples created after a large-d0 enhanced re-tracking and a posterior vertex reconstruction (using [RPVDispVrt](https://svnweb.cern.ch/trac/atlasoff/browser/Reconstruction/VKalVrt/RPVDispVrt) athena-package). The framework can be used both in an athena-based mode (__AthAnalysisBase__) or in standalone (__RootCore__/__EventLoop__).
 
 The main use-case of this framework is to run one or several `analysis` algorithms, each of them have their own histograms and do their own event loop. The framework provides also a common set of tools, cuts (and utils presumably) to be used in the analyses and which harmonize them. 
 
