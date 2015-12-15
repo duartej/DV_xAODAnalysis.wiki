@@ -100,5 +100,5 @@ In this example,
       ```
    3. Initialize the tools in the `MyAna::initialize` method. You can change there some default properties of the cuts/tools if you want. You have to respect the order of instantiation (if there are dependences between tools, these dependencies must be respected)
 
-5. Implement the pure virtual functions from AlgBase: 
+
 
