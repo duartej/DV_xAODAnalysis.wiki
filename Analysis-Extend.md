@@ -5,5 +5,13 @@ Before implementing your own analysis, you have to decide is whether you want a 
 
 After you make the decision, you should take a look at the existing analysis in the [Analyses sub-package](https://github.com/duartej/DV_xAODAnalysis/tree/master/DVAnalyses) (`Root` folder for standalone, `src` folder for athena-based) and try to modify a similar one to your necessities (eventually a utility script will be available to create an skeleton analysis from scratch). 
 
+Let's exemplify the analysis creation by assuming
+ * the name of the analysis class is __MyAna__
+ * the cuts that the analysis uses are: __CutsA__, __OtherCutsB__
+ * the tools that the analysis uses are: __ASuperTool__, __AVeryUsefulTool__, __AnAlmostDoEverythingTool__
+
+#### Standalone mode
+ 1. Create the header, under the [Analyses/Analyses](https://github.com/duartej/DV_xAODAnalysis/tree/master/DVAnalyses/DVAnalyses) folder and the implementation file under the [Analyses/Root](https://github.com/duartej/DV_xAODAnalysis/tree/master/DVAnalyses/Root) folder
+
 
 An analysis must inherit from the AlgBase and you have to include some extra modifications (see how-to implement an analysis). An analysis should be created either on standalone or in athena-mode (there is no need to introduce extra complications to your code), although there is nothing prevent you to create it as dual-use
