@@ -133,21 +133,3 @@ In this example,
 
       }
       ```
-   5. Initialize the tools in the `MyAna::initialize` method. You can change there some default properties of the cuts/tools if you want. You have to respect the order of instantiation (if there are dependences between tools, these dependencies must be respected)
-
-      ```c++
-      bool DV::MyAna::initialize()  
-      {
-          // configure CutsA: get the concrete cuts using the handle, 
-          // you have to include the relevant header then! 
-          auto cutsA = dynamic_cast<DV::CutsA*>(&*m_cutsA);
-          // Set the property you want to change (similarly as in athena)
-          if(cutsA->setProperty("somePropertyToChange",someNewValue).isFailure())
-          { 
-              return false;
-          }
-          // extra things to do...
-
-          return true;
-      }
-      ```
