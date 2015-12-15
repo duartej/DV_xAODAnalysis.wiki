@@ -2,5 +2,6 @@
 * [Getting Started](https://github.com/duartej/DV_xAODAnalysis/wiki/Getting-Started)
 * [Package extension](https://github.com/duartej/DV_xAODAnalysis/wiki/Analysis-Extend): 
   * [Create new analysis algorithm](https://github.com/duartej/DV_xAODAnalysis/wiki/Analysis-Extend#creating-a-new-analysis)
+     * [Standalone](https://github.com/duartej/DV_xAODAnalysis/wiki/extend-analysis-standalone)
   * [Create an new dual-use tools/cuts](https://github.com/duartej/DV_xAODAnalysis/wiki/Analysis-Extend#creating-a-new-tool)
 * [Software design](https://github.com/duartej/DV_xAODAnalysis/wiki/DV_xAODAnalysis-package-description)
