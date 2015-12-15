@@ -133,5 +133,10 @@ In this example,
 
       }
       ```
-
-Whenever you use a new package, you should include it in the ``PACKAGE_DEP` of the [cmt/Makefile.RootCore](https://github.com/duartej/DV_xAODAnalysis/blob/master/DVAnalyses/cmt/Makefile.RootCore) file
+5. *Compilation*. 
+  * Whenever you make use of a package not present in the ``PACKAGE_DEP` of the [cmt/Makefile.RootCore](https://github.com/duartej/DV_xAODAnalysis/blob/master/DVAnalyses/cmt/Makefile.RootCore) file, you must include the dependency
+  * Remember each time you include a package to do
+   ```bash
+   rc find_packages
+   rc compile
+   ```
