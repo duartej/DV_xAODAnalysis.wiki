@@ -1,1 +1,9 @@
-### How to extend the package
+## How to extend the package
+
+### Creating a new analysis 
+Before implementing your own analysis, you have to decide is whether you want a standalone or athena-based analysis. In principle you can implement a dual-use analysis but there is no gain by doing it so. Therefore, we highly recommend to choose one of the two approaches (and probably we are not going to support dual-use analysis).
+
+After you make the decision, you should take a look at the existing analysis in the [Analyses sub-package](https://github.com/duartej/DV_xAODAnalysis/tree/master/DVAnalyses) (`Root` folder for standalone, `src` folder for athena-based) and try to modify a similar one to your necessities (eventually a utility script will be available to create an skeleton analysis from scratch). 
+
+
+An analysis must inherit from the AlgBase and you have to include some extra modifications (see how-to implement an analysis). An analysis should be created either on standalone or in athena-mode (there is no need to introduce extra complications to your code), although there is nothing prevent you to create it as dual-use
