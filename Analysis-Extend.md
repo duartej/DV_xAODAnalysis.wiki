@@ -11,5 +11,5 @@ Let's exemplify the analysis creation by assuming
  * the tools that the analysis use directly are: __ASuperTool__
  * the tools that the analysis use indirectly , __AToolUsedByACut__ is used by __OtherCutsB__
 
-##### [Standalone mode](wiki/extend-analysis-standalone)
-##### [AthAnalysis mode](wiki/extend-analysis/standalone)
+##### [Standalone mode](extend-analysis-standalone)
+##### [AthAnalysis mode](extend-analysis-athena)
