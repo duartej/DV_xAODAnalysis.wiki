@@ -1,11 +1,10 @@
-### Creating an analysis
+### Creating an analysis: AthAnalysis mode
 In this example,
  * the name of the analysis class is __MyAna__
  * the cuts that the analysis uses are: __CutsA__, __OtherCutsB__
  * the tools that the analysis use directly are: __ASuperTool__
  * the tools that the analysis use indirectly , __AToolUsedByACut__ is used by __OtherCutsB__
 
-#### AthAnalysis mode
 1. Create the header, under the [Analyses/Analyses](https://github.com/duartej/DV_xAODAnalysis/tree/master/DVAnalyses/DVAnalyses) folder and the implementation file under the [Analyses/src](https://github.com/duartej/DV_xAODAnalysis/tree/master/DVAnalyses/Root) folder
 
 2. Inherit your analysis from the virtual class `AlgBase`. Optionally, but highly recommended, include it in the namespace `DV`
