@@ -12,6 +12,12 @@ Let's exemplify the analysis creation by assuming
 
 #### Standalone mode
  1. Create the header, under the [Analyses/Analyses](https://github.com/duartej/DV_xAODAnalysis/tree/master/DVAnalyses/DVAnalyses) folder and the implementation file under the [Analyses/Root](https://github.com/duartej/DV_xAODAnalysis/tree/master/DVAnalyses/Root) folder
+ 2. Inherit your analysis from the virtual class `AlgBase`. 
+    1. If you want to incorporate some histograms, define them as private members of your class. 
+    2. Implement the pure virtual functions from AlgBase: 
+       * `void bookHists(PlotsManagerTool * pm)` 
+       * 
+
 
 
 An analysis must inherit from the AlgBase and you have to include some extra modifications (see how-to implement an analysis). An analysis should be created either on standalone or in athena-mode (there is no need to introduce extra complications to your code), although there is nothing prevent you to create it as dual-use
