@@ -133,7 +133,7 @@ In this example,
 
       }
       ```
-5. *Compilation*. 
+5. __Compilation__
   * Whenever you make use of a package not present in the ``PACKAGE_DEP` of the [cmt/Makefile.RootCore](https://github.com/duartej/DV_xAODAnalysis/blob/master/DVAnalyses/cmt/Makefile.RootCore) file, you must include the dependency
   * Remember each time you include a package to do
    ```bash
