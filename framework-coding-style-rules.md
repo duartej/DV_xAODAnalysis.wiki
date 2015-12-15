@@ -1,0 +1,1 @@
+## Some coding style guidelines when extending the package
