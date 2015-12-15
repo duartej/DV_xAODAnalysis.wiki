@@ -1,4 +1,5 @@
 ## How to extend the package
+In order to make your code legible and understandable by others than you (and probably than the *today-you*), follow coherently the same [coding style](framework-coding-style-rules) than the rest of the framework.
 
 ### Creating a new analysis 
 Before implementing your own analysis, you have to decide is whether you want a standalone or athena-based analysis. In principle you can implement a dual-use analysis but there is no gain by doing it so. Therefore, we highly recommend to choose one of the two approaches (and probably we are not going to support dual-use analysis).
