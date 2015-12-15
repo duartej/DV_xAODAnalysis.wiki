@@ -1,4 +1,5 @@
 ## Code Implementation
+__CAREFUL PARTIALLY OBSOLETE__
 The idea behind the code is that there are several 
 analysis "algorithms", each of which have their own 
 histograms and do their own event loop, which uses several
