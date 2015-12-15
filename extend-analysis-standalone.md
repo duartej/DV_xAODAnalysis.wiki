@@ -98,7 +98,29 @@ In this example,
       { 
          ...
       ```
-   3. Initialize the tools in the `MyAna::initialize` method. You can change there some default properties of the cuts/tools if you want. You have to respect the order of instantiation (if there are dependences between tools, these dependencies must be respected)
+   3. Initialize the tools in the `MyAna::initialize` method. You can change there some default properties of the cuts/tools if you want. You have to respect the order of instantiation (if there are dependences between tools, these dependencies must be respected). You can retrieve them here as well (using the retrieve method) and checking that the tool was actually loaded
+
+      ```c++
+      bool DV::MyAna::initialize()  
+      {
+          // Example of configuring a tool
+          // configure CutsA: get the concrete cuts using the handle, 
+          // you have to include the relevant header then! 
+          auto cutsA = dynamic_cast<DV::CutsA*>(&*m_cutsA);
+          // Set the property you want to change (similarly as in athena)
+          if(cutsA->setProperty("somePropertyToChange",someNewValue).isFailure())
+          { 
+              return false;
+          }
+          
+          // Example retrieving the tool, just to check it -- JDC FIXME: check that syntax 
+          CHECK( m_otherCutsB.retrieve() );
+
+          return true;
+
+      }
+      ```
+   4. Initialize the tools in the `MyAna::initialize` method. You can change there some default properties of the cuts/tools if you want. You have to respect the order of instantiation (if there are dependences between tools, these dependencies must be respected)
 
       ```c++
       bool DV::MyAna::initialize()  
@@ -111,10 +133,8 @@ In this example,
           { 
               return false;
           }
-          return true;
           // extra things to do...
+
+          return true;
       }
       ```
-
-
-
