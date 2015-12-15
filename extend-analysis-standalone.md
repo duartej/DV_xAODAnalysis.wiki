@@ -133,3 +133,5 @@ In this example,
 
       }
       ```
+
+Whenever you use a new package, you should include it in the ``PACKAGE_DEP` of the [cmt/Makefile.RootCore](https://github.com/duartej/DV_xAODAnalysis/blob/master/DVAnalyses/cmt/Makefile.RootCore) file
