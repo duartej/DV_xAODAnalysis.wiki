@@ -24,6 +24,7 @@ namespace DV
     {
        ...
 ```
+
 3. If you want to incorporate some histograms, define them as private members of your class. 
 ```c++
 // before namespace DV and the class declaration
@@ -38,6 +39,7 @@ class TH2I;
           TH2I * m_anotherCoolHisto;
           ...
 ```
+
 4. Define a tool handle for each cut and tool you use as private members.
 ```c++
 // previous stuff and includes
@@ -59,6 +61,7 @@ class TH2I;
           ToolHandle<DV::ISuperTool> m_superTool;
           ...
 ```
+```
 
 5. Implement the pure virtual functions from AlgBase: 
  * `void bookHists(PlotsManagerTool * pm)` 
@@ -69,4 +72,3 @@ class TH2I;
 
 
 
-An analysis must inherit from the AlgBase and you have to include some extra modifications (see how-to implement an analysis). An analysis should be created either on standalone or in athena-mode (there is no need to introduce extra complications to your code), although there is nothing prevent you to create it as dual-use
