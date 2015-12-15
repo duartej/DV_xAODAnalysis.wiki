@@ -98,7 +98,20 @@ In this example,
       { 
          ...
       ```
-   3. Initialize the tools in the `MyAna::initialize` method. You can change there some default properties of the cuts/tools if you want. You have to respect the order of instantiation (if there are dependences between tools, these dependencies must be respected). You can retrieve them here as well (using the retrieve method) and checking that the tool was actually loaded
+   3. Book all the tools and cuts, including the indirectly used, in the `MyAna::assignCutsAndTools` method, to let the framework know which tools should be loaded. Note that in that case the *ToolType* is referring to the base class (not the interface)
+      ```c++
+      void DV::MyAna::assignCutsAndTools()  
+      {
+           // directly used by the analysis
+           m_toolnames.push_back("DV::CutsA/CutsA");
+           m_toolnames.push_back("DV::OtherCutsB/OtherCutsB");
+           m_toolnames.push_back("DV::ASuperTool/ASuperTool");
+           // inderectly used by the OtherCutsB class
+           m_toolnames.push_bask("DV::AToolUsedByACut/AToolUsedByACut"):
+      }
+      ```
+
+   4. Initialize the tools in the `MyAna::initialize` method. You can change there some default properties of the cuts/tools if you want. You have to respect the order of instantiation (if there are dependences between tools, these dependencies must be respected). You can retrieve them here as well (using the retrieve method) and checking that the tool was actually loaded
 
       ```c++
       bool DV::MyAna::initialize()  
@@ -120,7 +133,7 @@ In this example,
 
       }
       ```
-   4. Initialize the tools in the `MyAna::initialize` method. You can change there some default properties of the cuts/tools if you want. You have to respect the order of instantiation (if there are dependences between tools, these dependencies must be respected)
+   5. Initialize the tools in the `MyAna::initialize` method. You can change there some default properties of the cuts/tools if you want. You have to respect the order of instantiation (if there are dependences between tools, these dependencies must be respected)
 
       ```c++
       bool DV::MyAna::initialize()  
