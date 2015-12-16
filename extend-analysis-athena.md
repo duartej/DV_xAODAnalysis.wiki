@@ -105,7 +105,7 @@ In this example,
           // other tools, other things
           ...
       ```
-   5. Compilation. Remember to update properly (if needed) the `cmt/requirement` file. Before compile you should declare your analysis in the `src/components/DVAnalyses_entries.cxx`:
+  5. Compilation. Remember to update properly (if needed) the `cmt/requirement` file. Before compile you should declare your analysis in the `src/components/DVAnalyses_entries.cxx`:
    
    ``` c++
     // add your analysis header after the other headers
@@ -119,18 +119,7 @@ In this example,
     // Inside the braces of DECLARE_FACTORY_ENTRIES, add 
     DECLARE_NAMESPACE_ALGORITHM(DV, MyAna) 
     ```
+    After that modifications, you can compile the new analysis (go to the `cmt` folder and do `make -j8`)
+
+See how a `jobOption` file should looks like at [here](https://github.com/duartej/DV_xAODAnalysis/wiki/Getting-Started#athena-mode-athanalysisbase).
         
-    
-
-
-As the analysis derives also from the `AthAnalysisAlgorithm` the mechanisms to configure the analysis in the jobOptions are available as well. The tools and cuts should be used as in athena, through the `ToolHandle` service and treat them as in athena: retrieve and initialize tools/cuts in the `initialize` method of the analysis, use the evtStore data-member to access to the event data, ...
-```
-// Example implementation of the initialize: tool/cuts retrieving, initialization, ...
-StatusCode DV::MyAna::initialize()
-{
-    // retrieve an init tools/cuts (configured via jobOptions)
-    CHECK( m_cutsB.retrieve() );   // note m_cutsB is a private datamember declared  in the header
-                                   // as ToolHandle<DV::Cuts
-    
-```
-
