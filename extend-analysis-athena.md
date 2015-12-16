@@ -56,14 +56,16 @@ In this example,
         CHECK( histSvc->regHist("/MyAna/enligthingHisto",m_enlightingHisto) );
         // do the same for all the histos you have
    ```
-4. **Tools** and **Cuts**.
-   1. Define a tool handle for each cut and tool you use directly as private members.
+4. **Tools** and **Cuts**. Should be used as in the Athena framework and can be configured via the jobOptions
+   1. You should define a tool handle for each cut and tool you use directly as private members.
      ```c++
      // previous stuff and includes
      ...
      // Tool handle and cuts, tools includes
-     #include "AsgTools/ToolHandle.h"
-
+     #include "GaudiKernel/ToolHandle.h"
+     // or equivalently you can use "AsgTools/ToolHandle.h"
+ 
+     // header of the tools/cuts interfaces
      #include"Cuts/ICutsA.h"
      #include"Cuts/IOtherCutsB.h"
      #include"Tools/IASuperTool.h"
@@ -82,7 +84,8 @@ In this example,
       * *ToolType*: the tool/cut interface class name, including the namespace (if any, most probably `DV`)
       * *ToolName*: the tool/cut class name
       ```c++
-      DV::MyAna::MyAna() :
+      DV::MyAna::MyAna(std std::string & name, ISvcLocator * pSvcLocator) :
+         DV::AlgBase(name,pSvcLocator)) :
          otherdatamembers,
          ...
          m_cutsA("DV::ICutsA/CutsA"),
@@ -91,40 +94,15 @@ In this example,
       { 
          ...
       ```
-   3. Book all the tools and cuts, including the indirectly used, in the `MyAna::assignCutsAndTools` method, to let the framework know which tools should be loaded. Note that in that case the *ToolType* is referring to the base class (not the interface)
+   4. Initialize the tools in the `MyAna::initialize` method as usual
       ```c++
-      void DV::MyAna::assignCutsAndTools()  
+      StatusCode DV::MyAna::initialize()  
       {
-           // directly used by the analysis
-           m_toolnames.push_back("DV::CutsA/CutsA");
-           m_toolnames.push_back("DV::OtherCutsB/OtherCutsB");
-           m_toolnames.push_back("DV::ASuperTool/ASuperTool");
-           // inderectly used by the OtherCutsB class
-           m_toolnames.push_bask("DV::AToolUsedByACut/AToolUsedByACut"):
-      }
-      ```
-
-   4. Initialize the tools in the `MyAna::initialize` method. You can change there some default properties of the cuts/tools if you want. You have to respect the order of instantiation (if there are dependences between tools, these dependencies must be respected). You can retrieve them here as well (using the retrieve method) and checking that the tool was actually loaded
-
-      ```c++
-      bool DV::MyAna::initialize()  
-      {
-          // Example of configuring a tool
-          // configure CutsA: get the concrete cuts using the handle, 
-          // you have to include the relevant header then! 
-          auto cutsA = dynamic_cast<DV::CutsA*>(&*m_cutsA);
-          // Set the property you want to change (similarly as in athena)
-          if(cutsA->setProperty("somePropertyToChange",someNewValue).isFailure())
-          { 
-              return false;
-          }
-          
-          // Example retrieving the tool, just to check it -- JDC FIXME: check that syntax 
+          // Example retrieving the tool and initialize
           CHECK( m_otherCutsB.retrieve() );
-
-          return true;
-
-      }
+          CHECK( m_otherCutsB->initialize() );
+          // other tools, other things
+          ...
       ```
         
     
