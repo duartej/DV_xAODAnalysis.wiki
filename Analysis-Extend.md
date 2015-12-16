@@ -6,12 +6,6 @@ Before implementing your own analysis, you have to decide whether you want a sta
 
 After you make the decision, you should take a look at the existing analysis in the [Analyses sub-package](https://github.com/duartej/DV_xAODAnalysis/tree/master/DVAnalyses) (`Root` folder for standalone, `src` folder for athena-based) and try to modify a similar one to your necessities (eventually a utility script will be available to create an skeleton analysis from scratch). 
 
-Let's exemplify the analysis creation by assuming
- * the name of the analysis class is __MyAna__
- * the cuts that the analysis uses are: __CutsA__, __OtherCutsB__
- * the tools that the analysis use directly are: __ASuperTool__
- * the tools that the analysis use indirectly , __AToolUsedByACut__ is used by __OtherCutsB__
-
 Follow the links to get instructions for each mode
 
 ##### [Standalone mode](extend-analysis-standalone)
