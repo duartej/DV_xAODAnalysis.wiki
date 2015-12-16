@@ -25,6 +25,39 @@ In this example,
     * `StatusCode execute()`: actual job per event
     * `StatusCode finalize()`: finalize the tools
 
+3. If you want to incorporate some histograms, define them as private members of your class
+   ```c++
+   // before namespace DV and the class declaration
+   // forward declaration
+   class TH1F;
+   class TH2I;
+   ...
+   // class declaration, public members, etc...
+          private: 
+             ... 
+             TH1F * m_enlightingHisto;
+             TH2I * m_anotherCoolHisto;
+             ...
+   ```
+   You can use the `THistSvc` service to handle the histograms and file (see later). Instantiate the histograms and register them to the service in the `initialize` method,
+   ```c++
+    StatusCode DV::TrkBasicPlots::initialize()
+    {
+        // Histograming... create service handle, not needed to be a datamember
+        ServiceHandle<ITHistSvc> histSvc("THistSvc",name()); 
+        CHECK( histSvc.retrieve() );
+    
+        // Creating histos
+        m_enlightingHisto = new TH1I(blablahconstructorargs); 
+        // Registering histo, notice the 1st argument format /STREAMNAME/HISTONAME
+        // STREAMNAME should be the same than in the jobOptions (see later)
+        CHECK( histSvc->regHist("/MyAna/enligthingHisto",m_enlightingHisto) );
+        // do the same for all the histos you have
+   ```
+        
+    
+
+
 As the analysis derives also from the `AthAnalysisAlgorithm` the mechanisms to configure the analysis in the jobOptions are available as well. The tools and cuts should be used as in athena, through the `ToolHandle` service and treat them as in athena: retrieve and initialize tools/cuts in the `initialize` method of the analysis, use the evtStore data-member to access to the event data, ...
 ```
 // Example implementation of the initialize: tool/cuts retrieving, initialization, ...
