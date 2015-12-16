@@ -4,7 +4,7 @@ Dual-use framework intended for the multi-track and dilepton displaced-vertices 
 
 The main use-case of this framework is to run one or several `analysis` algorithms, each of them have their own histograms and do their own event loop. The framework provides also a common set of tools, cuts (and utils presumably) to be used in the analyses and which harmonize them. 
 
-If you want to implement your own analysis, take a look at the existing `analysis` (in __Analyses__ sub-package) and try to modify a similar one to your necessities. An analysis must inherit from the `AlgBase` and you have to include some extra modifications (see [how-to implement an analysis]()). An analysis should be created either on standalone or in athena-mode (there is no need to introduce extra complications to your code), although there is nothing prevent you to create it as dual-use 
+If you want to implement your own analysis, take a look at the existing `analysis` (in __Analyses__ sub-package) and try to modify a similar one to your necessities. An analysis must inherit from the `AlgBase` and you have to include some extra modifications (see [how-to implement an analysis](Analysis-Extend)). An analysis should be created either on standalone or in athena-mode (there is no need to introduce extra complications to your code), although there is nothing prevent you to create it as dual-use 
 
 This package is composed by several sub-packages which can be used independently:
  * __Cuts__: classes used to filter events or some particular objects in the events 
