@@ -5,7 +5,7 @@ In this example,
  * the tools that the analysis use directly are: __ASuperTool__
  * the tools that the analysis use indirectly , __AToolUsedByACut__ is used by __OtherCutsB__
 
-*Note that most of the steps described here can be obtained from a regular AthAnalysis turorial or reference* (see for instance [here](https://twiki.cern.ch/twiki/bin/view/AtlasProtected/AthAnalysisBase)).
+**Note that most of the steps described here can be obtained from a regular AthAnalysis turorial or reference** (see for instance [here](https://twiki.cern.ch/twiki/bin/view/AtlasProtected/AthAnalysisBase)).
 
 1. Create the header, under the [Analyses/Analyses](https://github.com/duartej/DV_xAODAnalysis/tree/master/DVAnalyses/DVAnalyses) folder and the implementation file under the [Analyses/src](https://github.com/duartej/DV_xAODAnalysis/tree/master/DVAnalyses/Root) folder
 
