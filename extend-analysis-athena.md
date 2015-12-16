@@ -7,7 +7,7 @@ In this example,
 
 1. Create the header, under the [Analyses/Analyses](https://github.com/duartej/DV_xAODAnalysis/tree/master/DVAnalyses/DVAnalyses) folder and the implementation file under the [Analyses/src](https://github.com/duartej/DV_xAODAnalysis/tree/master/DVAnalyses/Root) folder
 
-2. Inherit your analysis from the virtual class `AlgBase`, which it inherits from `AthAnalysisAlgorithm`. Optionally, but highly recommended, include it in the namespace `DV`
+2. Inherit your analysis from the virtual class `AlgBase`, which inherits from `AthAnalysisAlgorithm`. Optionally, but highly recommended, include it in the namespace `DV`
    ```c++
    ...
    #include "Analyses/AlgBase.h"
