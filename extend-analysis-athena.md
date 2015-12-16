@@ -82,7 +82,7 @@ In this example,
      ```
    2. Initialize each tool/cut in the constructor member initialization list, using the strict name: *ToolType/ToolName* being 
       * *ToolType*: the tool/cut interface class name, including the namespace (if any, most probably `DV`)
-      * *ToolName*: the tool/cut class name
+      * *ToolName*: the name you set in the `jobOption` file
       ```c++
       DV::MyAna::MyAna(std std::string & name, ISvcLocator * pSvcLocator) :
          DV::AlgBase(name,pSvcLocator)) :
