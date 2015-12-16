@@ -119,7 +119,7 @@ In this example,
     // Inside the braces of DECLARE_FACTORY_ENTRIES, add 
     DECLARE_NAMESPACE_ALGORITHM(DV, MyAna) 
     ```
-    After that modifications, you can compile the new analysis (go to the `cmt` folder and do `make -j8`)
+    After that modifications, you can compile the new analysis (go to the `cmt` folder and do `make`)
 
 See how a `jobOption` file should looks like at [here](https://github.com/duartej/DV_xAODAnalysis/wiki/Getting-Started#athena-mode-athanalysisbase).
         
