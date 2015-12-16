@@ -86,7 +86,7 @@ The use of the package within the athena framework allows to make use of the ath
     make -j8 
     ```
 
-4. Prepare a `jobOptions.py` and schedule in the top sequence the DV analysis algorithms you want to run and/or associated to the `ToolSvc` the tools/cuts you want to use. As exemple, we are going to perform the __TrkBasicPlots__ analysis which uses the cut __DVCuts__
+4. Prepare a `jobOptions.py` and schedule in the top sequence the DV analysis algorithms you want to run and/or associated to the `ToolSvc` the tools/cuts you want to use. As example, we are going to perform the __TrkBasicPlots__ analysis which uses the cut __DVCuts__
    ```python
     #!/usr/bin/env python
     # --------------------------------------------------------------
