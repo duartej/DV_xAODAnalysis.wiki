@@ -105,7 +105,7 @@ In this example,
           // other tools, other things
           ...
       ```
-  5. Compilation. Remember to update properly (if needed) the `cmt/requirement` file. Before compile you should declare your analysis in the `src/components/DVAnalyses_entries.cxx`:
+5. Compilation. Remember to update properly (if needed) the `cmt/requirement` file. Before compile you should declare your analysis in the `src/components/DVAnalyses_entries.cxx`:
    
    ``` c++
     // add your analysis header after the other headers
