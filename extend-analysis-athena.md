@@ -95,6 +95,7 @@ In this example,
          ...
       ```
    4. Initialize the tools in the `MyAna::initialize` method as usual
+      
       ```c++
       StatusCode DV::MyAna::initialize()  
       {
@@ -104,6 +105,20 @@ In this example,
           // other tools, other things
           ...
       ```
+   5. Compilation. Remember to update properly (if needed) the `cmt/requirement` file. Before compile you should declare your analysis in the `src/components/DVAnalyses_entries.cxx`:
+   
+   ``` c++
+    // add your analysis header after the other headers
+    #include "DVAnalyses/TrkBasicPlots.h"
+    
+    // add after the last DECLARE_NAMESPACE_ALGORITHM_FACTORY
+    // assuming you used the namespace DV, if no namespace was used
+    // then make use of the macro DECLARE_ALGORITHM_FACTORY (not sure of the name!)
+    DECLARE_NAMESPACE_ALGORITHM_FACTORY(DV, MyAna )
+
+    // Inside the braces of DECLARE_FACTORY_ENTRIES, add 
+    DECLARE_NAMESPACE_ALGORITHM(DV, MyAna) 
+    ```
         
     
 
