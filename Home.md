@@ -31,7 +31,12 @@ This package is composed by several sub-packages which can be used independently
    ```bash
    $ runDVAna configfile.py
 
-   ```   
+   ```
+ __If you get some error related with the inability to find the `configfile.py` file, please report it to me (jorge.duarte.campderros< >cern.ch). Meanwhile, a workaround is provided, assuming your `configfile.py` is located in $RUNFOLDER path:__
+   ```bash
+   # in a bash terminal (please, look elsewhere for the equivalence on a different terminal flavor)
+   export PYTHONPATH=$PYTHONPATH:$RUNFOLDER
+   ```
 
     
 ### Quick start: athena-based mode
