@@ -10,7 +10,7 @@ In this example,
 2. Inherit your analysis from the virtual class `AlgBase`. Optionally, but highly recommended, include it in the namespace `DV`
    ```c++
    ...
-   #include "Analyses/AlgBase.h"
+   #include "DVAnalyses/AlgBase.h"
 
    namespace DV 
    {
@@ -70,9 +70,9 @@ In this example,
      // Tool handle and cuts, tools includes
      #include "AsgTools/ToolHandle.h"
 
-     #include"Cuts/ICutsA.h"
-     #include"Cuts/IOtherCutsB.h"
-     #include"Tools/IASuperTool.h"
+     #include"DVCuts/ICutsA.h"
+     #include"DVCuts/IOtherCutsB.h"
+     #include"DVTools/IASuperTool.h"
    
      // class declaration, public members, etc...
             private: 
