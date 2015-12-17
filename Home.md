@@ -50,7 +50,7 @@ Please, see detailed instructions at [Getting started page (athena)](https://git
     $ git clone https://github.com/duartej/DV_xAODAnalysis.git
     # setup the AhtAnalysis package, (you can find last available version on rcsetup -r)
     $ lsetup 'asetup AthAnalysisBase,2.3.36,here'   
-    # build the subpackages, for each subpackage SUBPKG in Cuts, Tools, Analyses
+    # build the subpackages, for each subpackage SUBPKG in DVCuts, DVTools, DVAnalyses
     $ cd $SUBPKG/cmt
     $ cmt config && cmt make -j8
 
