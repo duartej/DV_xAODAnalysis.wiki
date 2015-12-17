@@ -55,8 +55,7 @@ Populate the `analyses` list variable with your favorite analyses, give some inp
    $ runDVAna configfile.py
 
    ```
-
-__If you get some error related with the inability to find the `configfile.py` file, please report me (jorge.duarte.campderros< >cern.ch). Meanwhile, a workaround is provided, assuming your `configfile.py` is located in $RUNFOLDER path:__
+   __If you get some error related with the inability to find the `configfile.py` file, please report it to me (jorge.duarte.campderros< >cern.ch). Meanwhile, a workaround is provided, assuming your `configfile.py` is located in $RUNFOLDER path:__
    ```bash
    # in a bash terminal (please, look elsewhere for the equivalence on a different terminal flavor)
    export PYTHONPATH=$PYTHONPATH:$RUNFOLDER
