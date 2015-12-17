@@ -1,7 +1,7 @@
 The `DV_xAODAnalysis` package can be used both within the athena framework (using the AthAnalysisBase setups) and as standalone (using the RootCore setups and the EventLoop framework). 
 
 ### Standalone mode: RootCore/EventLoop 
-The `DV_xAODAnalysis` package in standalone mode requires the use of an own infrastructure to run. This infrastructure (framework) is located in the __DVEventLoopCore__ sub-package and includes the executable to run the jobs, __runDVAna__. The framework mimics the athena's mechanism to configure the job using also a python script, although simplest than in the athena-mode case, and also the ability to deal and share the tools and cuts. The configuration python script (see [an example here](https://github.com/duartej/DV_xAODAnalysis/blob/master/cfgtest.py)) has to be populated with the algorithms (classes inside the sub-package __Analyses__) to be run, and other fine-tune configurable if needed, and feed this configuration to the __runDVAna__ executable.
+The `DV_xAODAnalysis` package in standalone mode requires the use of an own infrastructure to run. This infrastructure (framework) is located in the __DVEventLoopCore__ sub-package and includes the executable to run the jobs, __runDVAna__. The framework mimics the athena's mechanism to configure the job using also a python script, although simplest than in the athena-mode case, and also the ability to deal and share the tools and cuts. The configuration python script (see [an example here](https://github.com/duartej/DV_xAODAnalysis/blob/master/cfgtest.py)) has to be populated with the algorithms (classes inside the sub-package __DVAnalyses__) to be run, and other fine-tune configurable if needed, and feed this configuration to the __runDVAna__ executable.
 
 1. First time setup. Start from a fresh shell on lxplus:
     ```bash
@@ -72,7 +72,7 @@ The use of the package within the athena framework allows to make use of the ath
     $ git clone https://github.com/duartej/DV_xAODAnalysis.git
     # setup the AhtAnalysis package, (you can find last available version on rcsetup -r)
     $ lsetup 'asetup AthAnalysisBase,2.3.36,here'   
-    # build the subpackages, for each subpackage SUBPKG in Cuts, Tools, Analyses
+    # build the subpackages, for each subpackage SUBPKG in DVCuts, DVTools, DVAnalyses
     $ cd $SUBPKG/cmt
     $ cmt config && cmt make -j8
 
@@ -86,8 +86,8 @@ The use of the package within the athena framework allows to make use of the ath
     This will setup the environment using the last used setup in that folder.
 3. Every time you change some code, you should compile the (sub-)package you changed, or you can compile all the packages (sometimes needed because of dependencies)
     ```bash
-    # Compile one sub-package, DV_xAODAnalysis/Cuts for instance
-    $cd Cuts/cmt 
+    # Compile one sub-package, DV_xAODAnalysis/DVCuts for instance
+    $cd DVCuts/cmt 
     make -j8 
     ```
 
