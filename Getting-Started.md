@@ -56,6 +56,12 @@ Populate the `analyses` list variable with your favorite analyses, give some inp
 
    ```
 
+__If you get some error related with the inability to find the `configfile.py` file, please report me (jorge.duarte.campderros< >cern.ch). Meanwhile, a workaround is provided, assuming your `configfile.py` is located in $RUNFOLDER path:__
+   ```bash
+   # in a bash terminal (please, look elsewhere for the equivalence on a different terminal flavor)
+   export PYTHONPATH=$PYTHONPATH:$RUNFOLDER
+   ```
+
 ### Athena mode: AthAnalysisBase
 The use of the package within the athena framework allows to make use of the athena infrastructure, a plethora of tools and utilities plus the mechanisms of athena to run a job using an python script, the `jobOptions`, to configure the job. The analyses to be run should be added in the main sequence (see [Atlas software tutorial](https://twiki.cern.ch/twiki/bin/view/AtlasComputing/SoftwareTutorialxAODAnalysisInAthena) to an introduction to athena framework, or [this jobOption example]()), and the tools/cuts of the `DV_xAODAnalysis` package should be instantiated and configured in the `jobOptions`, as an usual athena tool.
 
