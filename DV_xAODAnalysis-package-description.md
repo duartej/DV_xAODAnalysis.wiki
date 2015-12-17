@@ -1,4 +1,8 @@
 ## Code Implementation
+The version control code is defined by a major (XX) and minor (XX) numbers preceded by v: *vXX.YY*. A change is those numbers represent:
+ * *YY+1*: Minor improvements or features, bug fixes; keeping the full compatibility with all the YY minor version with the same major number XX
+ * *XX+1*: Major changes, improvements or features, can break compatibility with previous XX numbers; some level of maturity reached
+
 __CAREFUL PARTIALLY OBSOLETE__
 
 The idea behind the code is that there are several 
