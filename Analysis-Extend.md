@@ -8,10 +8,10 @@ After you make the decision, you should take a look at the existing analysis in 
 
 Follow the links to get instructions for each mode
 
-##### [Standalone mode](extend-analysis-standalone)
-##### [AthAnalysis mode](extend-analysis-athena)
+* [__Standalone mode__](extend-analysis-standalone)
+* [__AthAnalysis mode__](extend-analysis-athena)
 
 ###  Creating a new dual-use tool/cuts
 The package contains a set of tools and cuts which are planned to be progressively extended as needed. Check before you decide to implement a tool or cut, whether it already exists any similar to what you need, and maybe it is just a matter of extending this tool/cut by implementing some new methods. If not, and you think is absolutely necessary to implement a new one, you must follow strictly the implementation rules described in the following link. 
 
-##### [Dual-use tool/cut implementation](extend-tools-standalone)
+* [__Dual-use tool/cut implementation__](extend-tools-standalone)
