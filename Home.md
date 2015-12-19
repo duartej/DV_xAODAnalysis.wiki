@@ -23,6 +23,8 @@ This package is composed by several sub-packages which can be used independently
     # setup the RootCore package, (you can find last available version on rcsetup -r)
     $ lsetup 'rcsetup Base,2.3.36'   
     $ rc find_packages
+    # python setup (provisional)
+    source DV_xAODAnalysis/setupCXXFLAGS.sh
     # build
     $ rc compile
 
