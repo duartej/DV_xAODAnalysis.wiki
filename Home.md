@@ -24,7 +24,7 @@ This package is composed by several sub-packages which can be used independently
     $ lsetup 'rcsetup Base,2.3.36'   
     $ rc find_packages
     # python setup (provisional)
-    source DV_xAODAnalysis/setupCXXFLAGS.sh
+    $ source DV_xAODAnalysis/setupCXXFLAGS.sh
     # build
     $ rc compile
 
