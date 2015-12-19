@@ -12,6 +12,8 @@ The `DV_xAODAnalysis` package in standalone mode requires the use of an own infr
     # setup the RootCore package, (you can find last available version on rcsetup -r)
     $ lsetup 'rcsetup Base,2.3.36'   
     $ rc find_packages
+    # python setup (provisional)
+    $ source DV_xAODAnalysis/setupCXXFLAGS.sh
     # build
     $ rc compile
 
@@ -26,9 +28,12 @@ The `DV_xAODAnalysis` package in standalone mode requires the use of an own infr
 3. Every time you change some code, you should compile the (sub-)package you changed, or you can compile all the packages (sometimes needed because of dependencies)
     ```bash
     # Compile one sub-package, DV_xAODAnalysis/DVCuts for instance
-    rc compile_pkg DVCuts
+    $ rc compile_pkg DVCuts
     # Compile all the packages, 
-    rc compile
+    $ rc compile
+    # PROVISIONAL NOTE: if you need to compile the DV_xAODAnalysis/DVEventLoopCore, 
+    #       you should setup some extra flags, use the script provided by the package
+    $ source DV_xAODAnalysis/setupCXXFLAGS.sh   
 
     ```
 4. Run the code: __runDVAna__ The executable needs a configuration python file populated with some variables, use the -h option of the executable to see the available variables.
